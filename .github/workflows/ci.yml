@@ -31,7 +31,7 @@ jobs:
           chmod 777 test-results
           docker compose --profile test run --build --rm tests
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with: {name: test-results, path: test-results/}
       - if: failure()
         run: docker compose logs --no-color
