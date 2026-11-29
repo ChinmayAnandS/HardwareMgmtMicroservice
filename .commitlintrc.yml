@@ -6,3 +6,5 @@ extends:
 rules:
   subject-case: [0]
   header-max-length: [2, always, 100]
+  # Generated commit bodies can contain release links longer than 100 characters.
+  body-max-line-length: [1, always, 100]
