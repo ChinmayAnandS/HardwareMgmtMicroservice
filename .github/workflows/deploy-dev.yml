@@ -45,7 +45,7 @@ jobs:
       api_image: ${{ steps.refs.outputs.api }}
       web_image: ${{ steps.refs.outputs.web }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Image name (lowercase)
         id: name
         run: echo "image=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
@@ -102,7 +102,7 @@ jobs:
       TF_VAR_web_image: ${{ needs.images.outputs.web_image }}
       TF_VAR_mongo_uri: ${{ secrets.ATLAS_DEV_MONGO_URI }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: azure/login@v2
         with:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
