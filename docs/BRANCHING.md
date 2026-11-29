@@ -90,6 +90,8 @@ Done early? Cancel the run and the copy is deleted straight away.
 ### 7. Release to production: a PR from `dev` into `main`
 When `dev` is working well, open a PR with base **`main`** and compare **`dev`**.
 Only `dev` may be merged into `main`; the **branch-flow** check blocks anything else.
+
+Dependabot version-update PRs target `dev`. GitHub opens Dependabot security-update PRs against the default branch. Change the base to `dev` before merging those updates.
 Use **Create a merge commit** (not squash) for this one. Squashing `dev` into `main` makes the
 two branches drift apart and causes confusing conflicts next time.
 
