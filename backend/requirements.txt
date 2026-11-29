@@ -5,5 +5,5 @@ protobuf==7.36.2
 pydantic==2.14.1
 pymongo==4.19.0
 dnspython==2.9.2
-azure-monitor-opentelemetry==1.8.11
+azure-monitor-opentelemetry==1.8.12
 pyodbc==5.2.0
