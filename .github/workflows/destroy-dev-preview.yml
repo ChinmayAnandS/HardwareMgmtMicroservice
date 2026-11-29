@@ -36,7 +36,7 @@ jobs:
       TF_VAR_hardware_admin_code: unused-unused-unused
       TF_VAR_dev_login_code: unused-unused-unused
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: azure/login@v2
         with:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
