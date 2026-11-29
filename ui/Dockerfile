@@ -7,7 +7,7 @@ COPY proto proto
 COPY scripts/generate-proto.py scripts/generate-ui-schema.py scripts/
 RUN mkdir backend ui && python scripts/generate-proto.py && python scripts/generate-ui-schema.py
 
-FROM nginxinc/nginx-unprivileged:1.28-alpine
+FROM nginxinc/nginx-unprivileged:1.31-alpine
 USER root
 COPY ui/nginx.conf.template /etc/nginx/templates/site.conf.template
 COPY ui/entrypoint.sh /entrypoint.sh
