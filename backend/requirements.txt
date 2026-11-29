@@ -6,4 +6,4 @@ pydantic==2.14.1
 pymongo==4.19.0
 dnspython==2.9.2
 azure-monitor-opentelemetry==1.8.11
-pyodbc==5.2.0
+pyodbc==5.5.0
