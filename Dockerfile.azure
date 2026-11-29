@@ -15,7 +15,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 WORKDIR /app
 
 # Microsoft ODBC Driver 18 (needed for the Azure SQL vendor lookup; pyodbc alone is not enough).
+# Apply Bookworm's patched PAM and zstd packages before adding Microsoft's repository.
 RUN apt-get update \
+ && apt-get install -y --no-install-recommends --only-upgrade \
+      libpam-modules libpam-modules-bin libpam-runtime libpam0g libzstd1 \
  && apt-get install -y --no-install-recommends curl gnupg ca-certificates \
  && curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor -o /usr/share/keyrings/microsoft-prod.gpg \
  && echo "deb [arch=amd64,arm64 signed-by=/usr/share/keyrings/microsoft-prod.gpg] https://packages.microsoft.com/debian/12/prod bookworm main" \
