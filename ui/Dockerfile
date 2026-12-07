@@ -1,6 +1,6 @@
 # Static admin UI served by Nginx. Build from the repository root:
 #   docker build -f ui/Dockerfile -t hardware-ui .
-FROM python:3.12-slim AS schema
+FROM python:3.15-slim AS schema
 WORKDIR /build
 RUN pip install --no-cache-dir grpcio-tools==1.85.1 protobuf==7.36.2
 COPY proto proto
